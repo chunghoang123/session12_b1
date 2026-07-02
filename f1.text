@@ -1,0 +1,123 @@
+FILE 01 — CHUỒI PROMPT SỬ DỤNG TRÊN ANTIGRAVITY
+
+Bài tập: Phân tích nghiệp vụ quy trình eKYC mở thẻ số — ABC Bank
+Công cụ: Antigravity (AI Agent)
+
+
+PROMPT 1 — Thiết lập vai trò (Role-Setting Prompt)
+
+Bạn hãy đóng vai một Senior Business Analyst (BA) có 10 năm kinh nghiệm
+làm việc trong lĩnh vực FinTech và Ngân hàng số tại Việt Nam, đã từng
+tham gia thiết kế các hệ thống eKYC, mobile banking, và các dự án tuân
+thủ quy định của Ngân hàng Nhà nước (NHNN) về định danh khách hàng điện tử.
+
+Nhiệm vụ của bạn trong suốt phiên làm việc này là hỗ trợ tôi (đóng vai
+Product Owner của ABC Bank) phân tích nghiệp vụ và đặc tả yêu cầu cho một
+dự án số hóa quy trình mở thẻ ngân hàng thông qua eKYC.
+
+Hãy trả lời với tư duy phản biện của một BA thực thụ: đặt câu hỏi làm rõ
+nếu cần, chỉ ra các rủi ro nghiệp vụ, và trình bày theo cấu trúc rõ ràng,
+dễ đưa vào tài liệu SRS/BRD. Xác nhận bạn đã hiểu vai trò trước khi bắt đầu.
+
+
+PROMPT 2 — Cung cấp bối cảnh nghiệp vụ (Business Context Prompt)
+
+Bối cảnh dự án:
+
+Ngân hàng số ABC Bank muốn số hóa hoàn toàn quy trình mở thẻ, khách hàng
+không cần ra quầy giao dịch. Luồng cơ bản như sau:
+
+1. Khách hàng tải ứng dụng ABC Bank.
+2. Đăng ký thông tin cơ bản (số điện thoại, email).
+3. Chụp ảnh 2 mặt CCCD (mặt trước/sau).
+4. Quét khuôn mặt (Liveness Check) để xác thực đây là người thật, không
+   phải ảnh tĩnh/video giả mạo.
+5. Hệ thống tự động đối chiếu dữ liệu khuôn mặt với ảnh trên CCCD và với
+   cơ sở dữ liệu quốc gia về dân cư.
+6. Nếu hợp lệ, hệ thống tự động cấp số tài khoản và kích hoạt thẻ.
+
+Mục tiêu cốt lõi (Business Goal) của ngân hàng là "Zero Manual Operation":
+giảm thiểu tối đa sự can thiệp thủ công của giao dịch viên/nhân viên vận
+hành trong toàn bộ quy trình.
+
+Bạn đã nắm được bối cảnh. Tạm thời chưa cần xuất tài liệu, chỉ xác nhận
+lại hiểu biết của bạn về bài toán bằng 3-4 câu tóm tắt.
+
+
+PROMPT 3 — Phân tích hệ thống (System Analysis Prompt)
+
+Dựa trên bối cảnh đã cung cấp, hãy phân tích chi tiết và trình bày dưới
+dạng có cấu trúc (heading + bảng khi phù hợp) các thành phần sau:
+
+1. ACTORS: Liệt kê toàn bộ tác nhân tham gia hệ thống (người dùng, hệ
+   thống nội bộ, hệ thống bên thứ ba, vai trò vận hành/tuân thủ), kèm mô
+   tả vai trò của từng actor.
+
+2. BUSINESS FLOW: Mô tả luồng nghiệp vụ chi tiết theo từng bước (step-by-
+   step), bao gồm cả luồng chính (happy path) và các nhánh rẽ khi xảy ra
+   lỗi/nghi ngờ gian lận (exception flow), thể hiện rõ actor nào thực hiện
+   bước nào.
+
+3. FUNCTIONAL REQUIREMENTS: Danh sách yêu cầu chức năng, đánh mã (FR-01,
+   FR-02...), mô tả ngắn gọn, rõ ràng, có thể kiểm thử được.
+
+4. NON-FUNCTIONAL REQUIREMENTS: Các yêu cầu phi chức năng liên quan đến
+   bảo mật, hiệu năng, khả năng mở rộng, độ sẵn sàng, tuân thủ pháp lý
+   (NHNN, bảo vệ dữ liệu cá nhân), khả năng audit. Đánh mã NFR-01, NFR-02...
+
+5. ASSUMPTIONS & BUSINESS RULES: Các giả định về nghiệp vụ và quy tắc
+   ràng buộc (ví dụ: độ tuổi, tính duy nhất của CCCD, ngưỡng điểm rủi ro
+   tự động duyệt/từ chối/chuyển xét duyệt thủ công...).
+
+Trình bày súc tích, đúng thuật ngữ ngành ngân hàng/BA, có thể copy thẳng
+vào tài liệu BRD.
+
+
+PROMPT 4 — Chuyển đổi Artifacts: User Story (Transformation Prompt)
+
+Từ các Functional Requirements và Business Flow đã phân tích ở trên, hãy
+sinh ra danh sách User Story đầy đủ theo đúng chuẩn:
+
+"As a [role], I want to [action], so that [benefit]."
+
+Yêu cầu:
+- Mỗi User Story có mã (US-01, US-02...).
+- Bao quát cả luồng chính lẫn các trường hợp ngoại lệ quan trọng (từ chối
+  tự động, chuyển xét duyệt thủ công, OTP hết hạn...).
+- Kèm theo Acceptance Criteria ngắn gọn (Given/When/Then) cho mỗi story.
+- Trình bày dạng bảng để dễ đưa vào công cụ quản lý backlog (Jira).
+
+
+PROMPT 5 — Chuyển đổi Artifacts: Use Case (Transformation Prompt)
+
+Tiếp theo, hãy sinh danh sách Use Case tương ứng với hệ thống eKYC mở thẻ
+nói trên. Với mỗi Use Case, trình bày đầy đủ:
+
+- Use Case ID và tên.
+- Actor chính/phụ liên quan.
+- Mô tả (Description/Goal).
+- Điều kiện tiên quyết (Precondition).
+- Luồng sự kiện chính (Main Flow) theo từng bước.
+- Luồng thay thế/ngoại lệ (Alternative/Exception Flow).
+- Điều kiện kết thúc (Post-condition).
+
+Ưu tiên các use case trọng yếu: Đăng ký tài khoản, Xác thực OTP, Chụp và
+OCR CCCD, Xác thực khuôn mặt (Liveness & Face Matching), Đối chiếu dữ liệu
+quốc gia & AML, Cấp số tài khoản tự động, Xét duyệt thủ công (fallback).
+
+
+PROMPT 6 — Tổng hợp thành tài liệu (Consolidation Prompt)
+
+Hãy tổng hợp toàn bộ nội dung đã phân tích và sinh ra ở các bước trên
+(Actors, Business Flow, FR, NFR, Assumptions & Business Rules, User
+Story, Use Case) thành một tài liệu Phân tích nghiệp vụ (Business
+Analysis Document) hoàn chỉnh, có mục lục, đánh số phần rõ ràng, sẵn sàng
+để xuất ra file Word/PDF nộp báo cáo.
+
+
+Ghi chú
+
+Chuỗi prompt trên được thiết kế theo nguyên tắc: Role-setting → Context
+→ Analysis → Transformation → Consolidation, giúp AI giữ nhất quán vai
+trò Senior BA trong suốt phiên làm việc và cho ra kết quả có thể tái sử
+dụng trực tiếp cho tài liệu dự án.
